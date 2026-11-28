@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="790" viewBox="0 0 1280 790" role="img" aria-label="Coffee Big 系统架构图">
+  <defs>
+    <linearGradient id="page" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBF8F3"/>
+      <stop offset="1" stop-color="#F4EEE4"/>
+    </linearGradient>
+    <linearGradient id="dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3C2A21"/>
+      <stop offset="1" stop-color="#4A3529"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#3C2A21" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9" fill="none" stroke="#B3A081" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="790" fill="url(#page)"/>
+
+  <g font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">
+    <!-- 标题 -->
+    <text x="60" y="48" fill="#3C2A21" font-size="24" font-weight="700">系统架构</text>
+    <text x="180" y="48" fill="#8C7B6B" font-size="14">前后端分离 · 单体事务 · 无消息队列</text>
+
+    <!-- 客户端层 -->
+    <g filter="url(#shadow)">
+      <rect x="60" y="70" width="540" height="150" rx="16" fill="#FFFFFF" stroke="#E9DFD0"/>
+      <rect x="680" y="70" width="540" height="150" rx="16" fill="#FFFFFF" stroke="#E9DFD0"/>
+    </g>
+    <g>
+      <rect x="60" y="70" width="7" height="150" rx="3.5" fill="#3C2A21"/>
+      <text x="88" y="108" fill="#3C2A21" font-size="20" font-weight="700">顾客端</text>
+      <text x="168" y="108" fill="#9A8A79" font-size="14">uni-app · Vue 3 · TypeScript · Pinia</text>
+      <text x="88" y="140" fill="#6C5B4D" font-size="14">菜单分类联动 · 规格加料 · 购物袋与优惠券</text>
+      <text x="88" y="168" fill="#6C5B4D" font-size="14">下单支付 · 订单追踪 · 限时秒杀 · 离线菜单缓存</text>
+      <g>
+        <rect x="88" y="184" width="76" height="26" rx="13" fill="#FAF3E6" stroke="#E8D9BE"/>
+        <text x="126" y="202" fill="#8A6F45" font-size="12" text-anchor="middle">H5</text>
+        <rect x="172" y="184" width="106" height="26" rx="13" fill="#FAF3E6" stroke="#E8D9BE"/>
+        <text x="225" y="202" fill="#8A6F45" font-size="12" text-anchor="middle">微信小程序</text>
+      </g>
+    </g>
+    <g>
+      <rect x="680" y="70" width="7" height="150" rx="3.5" fill="#B49B62"/>
+      <text x="708" y="108" fill="#3C2A21" font-size="20" font-weight="700">店长后台</text>
+      <text x="792" y="108" fill="#9A8A79" font-size="14">Vue 3 · Element Plus · Vite</text>
+      <text x="708" y="140" fill="#6C5B4D" font-size="14">经营看板 · 商品管理 · 订单流转</text>
+      <text x="708" y="168" fill="#6C5B4D" font-size="14">活动秒杀 · 库存与上下架 · 图片上传</text>
+      <g>
+        <rect x="708" y="184" width="96" height="26" rx="13" fill="#FAF3E6" stroke="#E8D9BE"/>
+        <text x="756" y="202" fill="#8A6F45" font-size="12" text-anchor="middle">账号密码登录</text>
+        <rect x="812" y="184" width="70" height="26" rx="13" fill="#FAF3E6" stroke="#E8D9BE"/>
+        <text x="847" y="202" fill="#8A6F45" font-size="12" text-anchor="middle">admin-token</text>
+      </g>
+    </g>
+
+    <!-- 连线：客户端 -> Nginx -->
+    <g stroke="#B3A081" stroke-width="1.6" marker-end="url(#arrow)">
+      <path d="M 330 222 L 330 258"/>
+      <path d="M 950 222 L 950 258"/>
+    </g>
+
+    <!-- Nginx -->
+    <g filter="url(#shadow)">
+      <rect x="180" y="260" width="920" height="60" rx="14" fill="#FFFFFF" stroke="#E9DFD0"/>
+    </g>
+    <text x="212" y="288" fill="#3C2A21" font-size="17" font-weight="700">Nginx</text>
+    <text x="282" y="288" fill="#6C5B4D" font-size="14">静态资源托管 + /api 与 /uploads 反向代理</text>
+    <text x="212" y="307" fill="#9A8A79" font-size="12">同源部署，浏览器无跨域；8080 仅内网暴露</text>
+    <g>
+      <rect x="900" y="274" width="176" height="28" rx="14" fill="#F6EEE1"/>
+      <text x="988" y="293" fill="#8A6F45" font-size="12" text-anchor="middle">Docker Compose 编排</text>
+    </g>
+
+    <!-- 连线：Nginx -> Spring Boot -->
+    <g stroke="#B3A081" stroke-width="1.6" marker-end="url(#arrow)">
+      <path d="M 640 322 L 640 348"/>
+    </g>
+
+    <!-- Spring Boot 容器 -->
+    <g filter="url(#shadow)">
+      <rect x="60" y="350" width="1160" height="228" rx="18" fill="url(#dark)"/>
+    </g>
+    <text x="90" y="388" fill="#F6EFDD" font-size="20" font-weight="700">Spring Boot 4 · Java 21 单体应用</text>
+    <text x="430" y="388" fill="#C9BCA6" font-size="13">统一响应 Result&lt;T&gt; · 服务端重算金额 · @Transactional 原子落库 · 虚拟线程异步写流水</text>
+
+    <g>
+      <rect x="90" y="408" width="208" height="112" rx="12" fill="#FFFFFF" fill-opacity="0.07" stroke="#D5CEA3" stroke-opacity="0.28"/>
+      <text x="110" y="436" fill="#F0E5CE" font-size="15" font-weight="700">认证与安全</text>
+      <text x="110" y="462" fill="#C9BCA6" font-size="12">JWT · 微信 jscode2session</text>
+      <text x="110" y="484" fill="#C9BCA6" font-size="12">店长 Token 拦截器</text>
+      <text x="110" y="506" fill="#C9BCA6" font-size="12">UserContext 登录上下文</text>
+    </g>
+    <g>
+      <rect x="318" y="408" width="208" height="112" rx="12" fill="#FFFFFF" fill-opacity="0.07" stroke="#D5CEA3" stroke-opacity="0.28"/>
+      <text x="338" y="436" fill="#F0E5CE" font-size="15" font-weight="700">菜单与商品</text>
+      <text x="338" y="462" fill="#C9BCA6" font-size="12">分类 / 商品 / 规格组与选项</text>
+      <text x="338" y="484" fill="#C9BCA6" font-size="12">库存 · 上下架 · 图片上传</text>
+    </g>
+    <g>
+      <rect x="546" y="408" width="208" height="112" rx="12" fill="#FFFFFF" fill-opacity="0.07" stroke="#D5CEA3" stroke-opacity="0.28"/>
+      <text x="566" y="436" fill="#F0E5CE" font-size="15" font-weight="700">订单与支付</text>
+      <text x="566" y="462" fill="#C9BCA6" font-size="12">下单幂等 · 取餐码 · 状态流转</text>
+      <text x="566" y="484" fill="#C9BCA6" font-size="12">支付 Provider · 退款字段</text>
+    </g>
+    <g>
+      <rect x="774" y="408" width="208" height="112" rx="12" fill="#FFFFFF" fill-opacity="0.07" stroke="#D5CEA3" stroke-opacity="0.28"/>
+      <text x="794" y="436" fill="#F0E5CE" font-size="15" font-weight="700">活动与秒杀</text>
+      <text x="794" y="462" fill="#C9BCA6" font-size="12">满减 / 优惠券 / 秒杀预热</text>
+      <text x="794" y="484" fill="#C9BCA6" font-size="12">Redis Lua 原子扣减 · DB 兜底</text>
+    </g>
+    <g>
+      <rect x="1002" y="408" width="188" height="112" rx="12" fill="#FFFFFF" fill-opacity="0.07" stroke="#D5CEA3" stroke-opacity="0.28"/>
+      <text x="1022" y="436" fill="#F0E5CE" font-size="15" font-weight="700">后台管理</text>
+      <text x="1022" y="462" fill="#C9BCA6" font-size="12">看板 · 订单 · 商品</text>
+      <text x="1022" y="484" fill="#C9BCA6" font-size="12">活动 · 权限隔离</text>
+    </g>
+
+    <text x="90" y="552" fill="#B7A78D" font-size="12">数据访问：MyBatis-Plus 3.5.18　|　异步：@Async + 虚拟线程写操作日志　|　事务：@Transactional + AFTER_COMMIT 事件</text>
+
+    <!-- 连线：Spring Boot -> 数据层 -->
+    <g stroke="#B3A081" stroke-width="1.6" marker-end="url(#arrow)">
+      <path d="M 250 578 L 250 610"/>
+      <path d="M 560 578 L 560 610"/>
+      <path d="M 870 578 L 870 610"/>
+      <path d="M 1120 578 L 1120 610"/>
+    </g>
+
+    <!-- 数据与外部服务 -->
+    <g filter="url(#shadow)">
+      <rect x="60" y="614" width="310" height="118" rx="14" fill="#FFFFFF" stroke="#E9DFD0"/>
+      <rect x="390" y="614" width="310" height="118" rx="14" fill="#FFFFFF" stroke="#E9DFD0"/>
+      <rect x="720" y="614" width="310" height="118" rx="14" fill="#FFFFFF" stroke="#E9DFD0"/>
+      <rect x="1050" y="614" width="170" height="118" rx="14" fill="#FFFDF8" stroke="#D9C7A6" stroke-dasharray="6 5"/>
+    </g>
+    <text x="82" y="644" fill="#3C2A21" font-size="16" font-weight="700">MySQL 8.4</text>
+    <text x="82" y="670" fill="#6C5B4D" font-size="12">Flyway V1–V6 管理表结构</text>
+    <text x="82" y="692" fill="#6C5B4D" font-size="12">用户 · 商品 · 订单 · 活动 · 优惠券</text>
+    <text x="82" y="714" fill="#9A8A79" font-size="11">utf8mb4 · 逻辑删除 · 状态索引</text>
+
+    <text x="412" y="644" fill="#3C2A21" font-size="16" font-weight="700">Redis 7</text>
+    <text x="412" y="670" fill="#6C5B4D" font-size="12">取餐码 INCR · 下单幂等键</text>
+    <text x="412" y="692" fill="#6C5B4D" font-size="12">秒杀库存预扣与回滚</text>
+    <text x="412" y="714" fill="#9A8A79" font-size="11">Lua 脚本保证原子性</text>
+
+    <text x="742" y="644" fill="#3C2A21" font-size="16" font-weight="700">文件存储</text>
+    <text x="742" y="670" fill="#6C5B4D" font-size="12">商品图片上传至容器卷</text>
+    <text x="742" y="692" fill="#6C5B4D" font-size="12">通过 /uploads 由 Nginx 回源</text>
+    <text x="742" y="714" fill="#9A8A79" font-size="11">coffee-uploads volume</text>
+
+    <text x="1070" y="644" fill="#8A6F45" font-size="15" font-weight="700">外部服务</text>
+    <text x="1070" y="670" fill="#6C5B4D" font-size="12">微信登录</text>
+    <text x="1070" y="692" fill="#6C5B4D" font-size="12">微信支付 V3</text>
+    <text x="1070" y="714" fill="#9A8A79" font-size="11">当前：模拟支付</text>
+
+    <text x="60" y="766" fill="#9A8A79" font-size="12">设计取舍：核心链路坚持同步事务，不引入 MQ；通知、日志等非核心操作交给虚拟线程异步处理。</text>
+  </g>
+</svg>
